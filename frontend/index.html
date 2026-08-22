@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CrewConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- LOGIN -->
+<!-- ========================= -->
+
+<section id="landing" class="login-page">
+
+    <div class="login-card">
+
+        <div class="logo">
+            ✦ CrewConnect
+        </div>
+
+        <h1>Welcome back</h1>
+
+        <p>
+            AI-powered event staffing
+        </p>
+
+        <input
+            id="loginEmail"
+            type="email"
+            placeholder="Email"
+        >
+
+        <input
+            id="loginPassword"
+            type="password"
+            placeholder="Password"
+        >
+
+        <button
+            class="primary-btn"
+            onclick="login()"
+        >
+            Login
+        </button>
+
+        <p class="demo-text">
+            Demo login — enter any email and password
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- APPLICATION -->
+<!-- ========================= -->
+
+<div id="app" class="app hidden">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            ✦ CrewConnect
+        </div>
+
+        <nav>
+
+            <button
+                onclick="showPage('dashboard')"
+            >
+                ▣ Dashboard
+            </button>
+
+            <button
+                onclick="showPage('create')"
+            >
+                ＋ Create Event
+            </button>
+
+            <button
+                onclick="showPage('crew')"
+            >
+                ♟ Crew
+            </button>
+
+        </nav>
+
+        <button
+            class="logout"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <p class="small-title">
+                    CREWCONNECT
+                </p>
+
+                <h2 id="page-title">
+                    Dashboard
+                </h2>
+
+            </div>
+
+            <div class="user">
+                ● Organizer
+            </div>
+
+        </header>
+
+
+
+        <!-- ========================= -->
+        <!-- DASHBOARD -->
+        <!-- ========================= -->
+
+        <section
+            id="dashboard"
+            class="content"
+        >
+
+            <div class="hero">
+
+                <div>
+
+                    <p class="purple-text">
+                        AI-POWERED EVENT STAFFING
+                    </p>
+
+                    <h1>
+                        Build your perfect
+                        <br>
+                        event crew.
+                        <br>
+                        Automatically.
+                    </h1>
+
+                    <p>
+                        Find the right people for your event
+                        based on skills, availability,
+                        budget and reliability.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="showPage('create')"
+                    >
+                        Create an Event →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <span>
+                        ACTIVE EVENTS
+                    </span>
+
+                    <strong id="activeEvents">
+                        3
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        CONFIRMED CREW
+                    </span>
+
+                    <strong id="confirmedCrew">
+                        24
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        PENDING RESPONSES
+                    </span>
+
+                    <strong id="pendingResponses">
+                        5
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        BUDGET UTILIZATION
+                    </span>
+
+                    <strong>
+                        78%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- CREATE EVENT -->
+        <!-- ========================= -->
+
+        <section
+            id="create"
+            class="content hidden"
+        >
+
+            <div class="section-card">
+
+                <h1>
+                    Create your event
+                </h1>
+
+                <p>
+                    Tell us what crew you need and your budget.
+                </p>
+
+
+                <label>
+                    Event Budget
+                </label>
+
+                <input
+                    id="budget"
+                    type="number"
+                    placeholder="Example: 20000"
+                >
+
+
+                <h3>
+                    Crew Requirements
+                </h3>
+
+
+                <div id="roles">
+
+
+                    <!-- DEFAULT ROLE -->
+
+                    <div class="role">
+
+                        <select>
+
+                            <option value="photographer">
+                                Photographer
+                            </option>
+
+                            <option value="videographer">
+                                Videographer
+                            </option>
+
+                            <option value="sound engineer">
+                                Sound Engineer
+                            </option>
+
+                            <option value="security">
+                                Security
+                            </option>
+
+                            <option value="decorator">
+                                Decorator
+                            </option>
+
+                            <option value="emcee">
+                                Emcee / Anchor
+                            </option>
+
+                            <option value="catering">
+                                Catering
+                            </option>
+
+                            <option value="electrician">
+                                Electrician
+                            </option>
+
+                            <option value="cleaning crew">
+                                Cleaning Crew
+                            </option>
+
+                            <option value="usher">
+                                Usher
+                            </option>
+
+                        </select>
+
+
+                        <span>
+                            QUANTITY
+                        </span>
+
+
+                        <div class="quantity">
+
+                            <button
+                                onclick="changeQty(this,-1)"
+                            >
+                                −
+                            </button>
+
+                            <b>1</b>
+
+                            <button
+                                onclick="changeQty(this,1)"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+
+                        <button
+                            class="delete"
+                            onclick="removeRole(this)"
+                        >
+                            🗑
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="secondary-btn"
+                    onclick="addRole()"
+                >
+                    + Add another role
+                </button>
+
+
+                <div class="worker-count">
+
+                    Total workers:
+
+                    <strong id="workerCount">
+                        1
+                    </strong>
+
+                </div>
+
+
+                <button
+                    class="primary-btn large-btn"
+                    onclick="createEvent()"
+                >
+                    Find My Crew →
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- CREW -->
+        <!-- ========================= -->
+
+        <section
+            id="crew"
+            class="content hidden"
+        >
+
+            <div class="crew-heading">
+
+                <div>
+
+                    <p class="purple-text">
+                        AI MATCHING
+                    </p>
+
+                    <h1>
+                        Your recommended crew
+                    </h1>
+
+                    <p id="matchInfo">
+                        Crew fetched from your Supabase database.
+                    </p>
+
+                </div>
+
+                <button
+                    class="secondary-btn"
+                    onclick="loadCrew()"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div
+                id="crewGrid"
+                class="crew-grid"
+            >
+
+                <p>
+                    Loading crew...
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
